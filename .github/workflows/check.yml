@@ -1,0 +1,9 @@
+name: check
+on:
+  push:
+    branches: [ci-check]
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
