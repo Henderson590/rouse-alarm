@@ -59,6 +59,11 @@ final class AlarmStore: ObservableObject {
     func solved() {
         guard let ring = active else { return }
         dismissed.insert(ring.key)
+        // Silence the repeating first ring if it is still sounding. It stays booked for next week.
+        let sounding = Set((try? AlarmManager.shared.alarms)?.filter { $0.state == .alerting }.map(\.id) ?? [])
+        for b in booked where b.alarmID == ring.alarmID && b.key.isEmpty && sounding.contains(b.id) {
+            try? AlarmManager.shared.stop(id: b.id)
+        }
         active = nil
         Task { await sync() }
     }
