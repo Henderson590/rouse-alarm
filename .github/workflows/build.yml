@@ -1,0 +1,32 @@
+name: Build app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test alarm timing
+        run: swiftc Sources/AlarmPlan.swift Tests/main.swift -o plan-tests && ./plan-tests
+      - name: Build unsigned app
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project Rouse.xcodeproj -scheme Rouse -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Rouse.app Payload/
+          zip -qr Rouse.ipa Payload
+      - name: Publish download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Rouse.ipa --target "$GITHUB_SHA" --title "Latest build" \
+            --notes "Unsigned app. Install with Sideloadly or SideStore (see README)."

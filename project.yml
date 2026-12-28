@@ -1,0 +1,25 @@
+name: Rouse
+options:
+  bundleIdPrefix: com.henderson590
+  deploymentTarget:
+    iOS: "26.1"
+targets:
+  Rouse:
+    type: application
+    platform: iOS
+    sources: [Sources, Resources]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Rouse
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSAlarmKitUsageDescription: Rouse needs this to ring your alarms, even on silent.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.henderson590.rouse
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

@@ -1,0 +1,5 @@
+Rouse.xcodeproj
+Info.plist
+build/
+*.ipa
+Payload/
