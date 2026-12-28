@@ -13,7 +13,7 @@ An alarm for very heavy sleepers. Needs an iPhone on **iOS 26.1 or later**.
 - Stop you from turning off the phone, or deleting the app.
 
 ## Install
-Download `Rouse.ipa` from **Releases** (sign in to GitHub first, this repo is private).
+Download `Rouse.ipa` from **Releases**.
 
 **Windows or Mac, with [Sideloadly](https://sideloadly.io)**
 1. Plug in your iPhone and trust the computer.
